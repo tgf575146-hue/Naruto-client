@@ -12,8 +12,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: current
-      - run: |
+      - name: Unzip and patch
+        run: |
           unzip -o *.zip
+          cd CART3R_CLIENT_Fabric_1.21.11
+          sed -i 's|"category.cart3r"|KeyMapping.Category.register(net.minecraft.resources.Identifier.fromNamespaceAndPath("cart3r", "main"))|' src/main/java/dev/cart3r/client/CART3RClient.java
+      - name: Build
+        run: |
           cd CART3R_CLIENT_Fabric_1.21.11
           gradle build
       - uses: actions/upload-artifact@v4
